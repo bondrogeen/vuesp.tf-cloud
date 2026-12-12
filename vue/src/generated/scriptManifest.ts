@@ -1,0 +1,44 @@
+// AUTO-GENERATED from vuesp.config.yaml — do not edit by hand.
+// Run: node scripts/generators/script-manifest.mjs
+
+export const SCRIPT_EVENTS = [
+  { id: 1, name: 'btn', params: 2, args: ['gpio', 'value'], description: 'button edge' },
+  { id: 2, name: 'btn_c', params: 3, args: ['gpio', 'value', 'count'], description: 'button click' },
+  { id: 3, name: 'btn_l', params: 2, args: ['gpio', 'value'], description: 'button long press' },
+  { id: 4, name: 'btn_r', params: 2, args: ['gpio', 'value'], description: 'button hold repeat' },
+  { id: 6, name: 'time', params: 2, args: ['hours', 'minutes'], description: 'uptime clock' },
+  { id: 10, name: 'udp', params: 3, args: ['peer', 'type', 'size'], description: 'UDP packet' },
+  { id: 11, name: 'sd', params: 1, args: ['present'], description: 'SD card inserted or removed' },
+] as const;
+
+export const SCRIPT_EVENT_ARG_NAMES: Readonly<Record<string, readonly string[]>> = {
+  btn: ['gpio', 'value'],
+  btn_c: ['gpio', 'value', 'count'],
+  btn_l: ['gpio', 'value'],
+  btn_r: ['gpio', 'value'],
+  time: ['hours', 'minutes'],
+  udp: ['peer', 'type', 'size'],
+  sd: ['present'],
+};
+
+export const SCRIPT_FUNCTIONS = [
+  { id: 2, name: 'udp', min: 2, max: 2, ret: 'int', description: 'send UDP data' },
+  { id: 8, name: 'udpData', min: 1, max: 1, ret: 'any', description: 'read UDP payload' },
+] as const;
+
+export const SCRIPT_LIMITS = {
+  maxSavedScripts: 15,
+  cacheSlots: 6,
+  maxScripts: 15,
+  maxContexts: 15,
+  maxCodeBytes: 512,
+  stackSize: 64,
+  scratchBytes: 256,
+  maxStringLen: 32,
+  maxArrayLen: 64,
+  maxEventParams: 4,
+  instrPerTick: 32,
+  usPerTick: 300,
+  updateBudgetUs: 3000,
+  vars: { u: 10, i: 10, f: 5, s: 2, a: 5, p: 40, e: 4, c: 4 },
+} as const;

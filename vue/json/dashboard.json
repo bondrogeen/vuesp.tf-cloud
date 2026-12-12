@@ -1,0 +1,84 @@
+[
+  {
+    "id": "led",
+    "name": "led",
+    "type": "button",
+    "icon": "bulb",
+    "args": ["ports.2.value", "ports.2"],
+    "set": "({ ...b, value: v ? 0 : 1, command: CMD.SET})",
+    "getTo": "v ? 'OFF' : 'ON'"
+  },
+  {
+    "id": "sd.ready",
+    "name": "SD",
+    "type": "info",
+    "icon": "folder",
+    "args": ["device.sdReady", "device"],
+    "getTo": "b.sdPassive || b.sdBusy ? 'HOST' : v ? 'ESP' : 'REMOVED'"
+  },
+  {
+    "id": "sd.busy",
+    "name": "Printer",
+    "type": "info",
+    "icon": "file",
+    "args": ["device.sdBusy", "device"],
+    "getTo": "v ? 'BUSY' : 'FREE'"
+  },
+  {
+    "id": "sd.files",
+    "name": "Files",
+    "type": "info",
+    "icon": "file",
+    "args": ["device.sdFiles", "device"],
+    "getTo": "v"
+  },
+  {
+    "id": "sd.free",
+    "name": "Free",
+    "type": "info",
+    "icon": "store",
+    "args": ["device.sdFree", "device"],
+    "getTo": "`${(v / 1073741824).toFixed(2)} GB`"
+  },
+  {
+    "id": "sd.total",
+    "name": "Total",
+    "type": "info",
+    "icon": "chip",
+    "args": ["device.sdTotal", "device"],
+    "getTo": "`${(v / 1073741824).toFixed(2)} GB`"
+  },
+  {
+    "id": "device.now",
+    "name": "now",
+    "type": "date",
+    "icon": "timer",
+    "args": ["device.now", "device"],
+    "set": "({ ...b, now: v, command: CMD.SET})",
+    "getTo": "new Date(v * 1000).toLocaleDateString()"
+  },
+  {
+    "id": "info.uptime",
+    "name": "uptime",
+    "type": "info",
+    "icon": "timer",
+    "args": ["info.uptime", "info"],
+    "getTo": "`${Math.floor(v / 3600)}h ${Math.floor((v % 3600) / 60)}m`"
+  },
+  {
+    "id": "info.freeHeap",
+    "name": "heap",
+    "type": "info",
+    "icon": "chip",
+    "args": ["info.freeHeap", "info"],
+    "getTo": "`${(v / 1024).toFixed(0)} KB`"
+  },
+  {
+    "id": "info.clients",
+    "name": "clients",
+    "type": "info",
+    "icon": "wifi",
+    "args": ["info.clients", "info"],
+    "getTo": "v"
+  }
+]

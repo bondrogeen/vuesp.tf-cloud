@@ -1,0 +1,20 @@
+{
+  "upstream": "github:bondrogeen/vuesp",
+  "paths": [
+    "vue/src",
+    "vue/scripts",
+    "vue/package.json",
+    "vue/vite.config.ts"
+  ],
+  "exclude": [
+    "vue/package.json",
+    "vue/src/generated",
+    "vue/src/components/service/ServiceStorage.vue",
+    "vue/src/components/service/ServiceStorageSD.vue",
+    "vue/src/composables/useStorageTransfer.ts",
+    "vue/src/pages/index.vue",
+    "vue/src/types/types.ts",
+    "vue/src/stores/WebSocketStore.ts"
+  ],
+  "commit": "fdeb7a109ca221938aab2e36a22c15303251c6f7"
+}

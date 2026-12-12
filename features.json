@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28",
+  "base": {
+    "label": "Vuesp base",
+    "always": true,
+    "firmware": [
+      "src/main.cpp",
+      "src/config",
+      "src/generated",
+      "src/const",
+      "src/device",
+      "src/diag",
+      "src/discovery",
+      "src/eeprom",
+      "src/files",
+      "src/gpio",
+      "src/init",
+      "src/libs",
+      "src/setup",
+      "src/tasks",
+      "src/utils",
+      "src/webserver"
+    ],
+    "web": [
+      "vue/src/App.vue",
+      "vue/src/main.ts",
+      "vue/src/assets",
+      "vue/src/components",
+      "vue/src/composables",
+      "vue/src/generated",
+      "vue/src/icons",
+      "vue/src/pages/index.vue",
+      "vue/src/pages/dashboard",
+      "vue/src/pages/device",
+      "vue/src/pages/[...path].vue",
+      "vue/src/router",
+      "vue/src/stores",
+      "vue/src/types",
+      "vue/src/utils",
+      "vue/json/dashboard.json",
+      "vue/json/locales",
+      "vue/json/suggestions.json"
+    ]
+  },
+  "features": {
+    "script": {
+      "label": "Bytecode ScriptRunner",
+      "summary": "Local bytecode scripting: studio, script pack, logs and execution.",
+      "firmware": [
+        "src/runner",
+        "src/generated/scriptManifest.h"
+      ],
+      "web": [
+        "vue/src/pages/script",
+        "vue/src/lib/script",
+        "vue/src/components/script-studio",
+        "vue/src/components/BytecodeEditor.vue",
+        "vue/src/composables/script",
+        "vue/src/utils/scriptStudio.ts",
+        "vue/src/types/scriptStudio.ts",
+        "vue/json/suggestions.json"
+      ],
+      "menu": [
+        "menu.script"
+      ],
+      "locales": [
+        "scriptStudio",
+        "logs",
+        "examples",
+        "noScripts",
+        "noLogs"
+      ],
+      "protocol": [
+        "KEY_SCRIPTCMD",
+        "KEY_SCRIPTSTATUS"
+      ],
+      "wiring": [
+        "src/main.cpp: include ./runner/runner.h and ./runner/bytecode/ScriptProtocol.h, setupRunner(), bytecodeService.begin(), scriptProtocol.begin(), bytecodeService.loop(now), scriptProtocol.loop()",
+        "src/webserver/webserver.cpp: /vm/* routes (caps/list/bytecode) and KEY_SCRIPTCMD dispatch",
+        "src/gpio/gpio.cpp, src/device/device.cpp, src/discovery/discovery.cpp: VM providers and events"
+      ],
+      "remove": [
+        "delete src/runner and src/generated/scriptManifest.h, remove the setupRunner()/bytecodeService/scriptProtocol calls from src/main.cpp",
+        "remove the /vm/* routes and KEY_SCRIPTCMD dispatch from src/webserver",
+        "delete vue/src/pages/script, vue/src/lib/script, vue/src/components/script-studio, vue/src/components/BytecodeEditor.vue, vue/src/composables/script, vue/src/utils/scriptStudio.ts, vue/src/types/scriptStudio.ts",
+        "remove menu.script from vue/json/menu.json",
+        "keep vue/json/suggestions.json only if another feature uses device hints"
+      ]
+    },
+    "serial": {
+      "label": "SERIAL example",
+      "summary": "Example console page built on SerialConsole with a demo transport.",
+      "firmware": [],
+      "web": [
+        "vue/src/pages/serial"
+      ],
+      "menu": [
+        "menu.serial"
+      ],
+      "locales": [
+        "serial.demoPort",
+        "serial.demoHint"
+      ],
+      "protocol": [],
+      "wiring": [
+        "No firmware wiring: the page uses the demo transport."
+      ],
+      "remove": [
+        "delete vue/src/pages/serial",
+        "remove menu.serial from vue/json/menu.json",
+        "remove serial.* from vue/json/locales/ru.json and en.json"
+      ]
+    },
+    "modbus": {
+      "label": "Modbus RTU example",
+      "summary": "Modbus RTU master/slave example. Off by default; the user enables it and sets TX/RX/DE pins in the UI.",
+      "firmware": [
+        "src/modbus"
+      ],
+      "web": [
+        "vue/src/components/service/ServiceModbus.vue",
+        "vue/src/components/service/ModbusMapDetails.vue",
+        "vue/src/components/service/modbusMapTypes.ts",
+        "vue/src/utils/modbusFrame.ts"
+      ],
+      "menu": [
+        "menu.modbus"
+      ],
+      "locales": [
+        "menu.modbus",
+        "modbus"
+      ],
+      "protocol": [
+        "MODBUS",
+        "MODBUSPROFILE",
+        "MODBUSRAW"
+      ],
+      "wired": true,
+      "wiring": [
+        "src/main.cpp: setupFirstModbus(), setupModbus(), loopModbus(now)",
+        "src/webserver/webserver.cpp: MODBUS, MODBUSPROFILE and MODBUSRAW handlers"
+      ],
+      "remove": [
+        "delete src/modbus",
+        "delete vue/src/components/service/ServiceModbus.vue, ModbusMapDetails.vue, modbusMapTypes.ts",
+        "delete vue/src/utils/modbusFrame.ts",
+        "remove menu.modbus from vue/json/menu.json",
+        "remove modbus.* and menu.modbus from vue/json/locales/ru.json and en.json",
+        "keep protocol keys: MODBUS, MODBUSPROFILE, MODBUSRAW"
+      ],
+      "notes": [
+        "Disabled by default: role = off, UART is not started until the user connects.",
+        "Pins are runtime settings in the UI (TX/RX/DE); DE -1 means auto-direction.",
+        "ESP32/C3 only: the module compiles on ESP8266, but the UART is not started there.",
+        "Template register map is generic: firmware/uptime/address/baud/role/errors/requests/RTC + slave bank 100–131."
+      ]
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "project": {
+    "name": "vuesp.tf-cloud",
+    "board": "esp8266",
+    "buildProfile": "standard",
+    "firmwareVersion": "6.8.2",
+    "deviceName": "vuesp.tf-cloud",
+    "defaultEnv": "esp8266"
+  },
+  "features": {
+    "dashboard": true,
+    "discovery": true,
+    "ethernet": false,
+    "modbus": false,
+    "script": true,
+    "serial": false,
+    "storage": true
+  },
+  "enabledModules": [
+    "dashboard",
+    "discovery",
+    "script",
+    "storage"
+  ],
+  "firmware": {
+    "files": [
+      "src/discovery",
+      "src/runner",
+      "src/storage"
+    ],
+    "srcFilter": "+<*> -<tests/*> -<modbus/*> -<serial/*>"
+  },
+  "web": {
+    "pages": {
+      "gpio": true,
+      "settings": true,
+      "storage": true
+    },
+    "menu": [
+      {
+        "name": "menu.home",
+        "icon": "home",
+        "path": "/"
+      },
+      {
+        "name": "menu.dashboard",
+        "icon": "dashboard",
+        "path": "/dashboard/"
+      },
+      {
+        "name": "menu.script",
+        "icon": "script",
+        "path": "/script/"
+      },
+      {
+        "name": "menu.settings",
+        "icon": "settings",
+        "path": "/device/settings/"
+      },
+      {
+        "name": "menu.fs",
+        "icon": "storage",
+        "path": "/device/storage/"
+      },
+      {
+        "name": "GPIO",
+        "icon": "gpio",
+        "path": "/device/gpio/"
+      }
+    ],
+    "servicePages": [
+      "settings",
+      "storage",
+      "gpio"
+    ],
+    "dashboardCards": [
+      "button",
+      "date",
+      "info"
+    ],
+    "locales": [
+      "ru",
+      "en"
+    ],
+    "disabledPages": [],
+    "droppedLocaleSections": [
+      "eth",
+      "modbus",
+      "serial"
+    ]
+  },
+  "warnings": []
+}
