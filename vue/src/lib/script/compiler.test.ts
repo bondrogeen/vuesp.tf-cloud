@@ -120,7 +120,7 @@ test('dynamic udpData type stays unchecked', () => {
 });
 
 test('grouped constants do not leak into unrelated expressions', () => {
-  const result = roundTrip('fade(0, 0, 1000);\n$u0 = 0;\n$u1 = 1;', constantsManifest);
+  const result = roundTrip('udp(0, 0);\n$u0 = 0;\n$u1 = 1;', constantsManifest);
   assert.doesNotMatch(result.source, /DEF_UDP_/);
 });
 
@@ -232,8 +232,8 @@ test('wait normalizes to milliseconds', () => {
 });
 
 test('external function round-trips', () => {
-  const result = roundTrip('$u0 = fade(2, 255, 1000);');
-  assert.match(result.source, /fade\(2, 255, 1000\)/);
+  const result = roundTrip('$u0 = udp(2, 255);');
+  assert.match(result.source, /udp\(2, 255\)/);
 });
 
 test('array literal and indexing round-trip', () => {
@@ -279,7 +279,7 @@ test('unknown function is a compile error', () => {
 });
 
 test('wrong arity is a compile error', () => {
-  const result = compile('fade(1, 2);');
+  const result = compile('udp(1);');
   assert.equal(result.ok, false);
   assert.equal(result.errors[0].code, 'E_ARITY');
 });

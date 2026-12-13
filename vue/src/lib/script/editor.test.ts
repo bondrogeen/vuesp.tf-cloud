@@ -27,7 +27,7 @@ function labels(input: string, caret = input.length, force = false): string[] {
 }
 
 test('highlight marks slots, functions and keywords', () => {
-  const html = highlightBytecode("$u0 = fade(1, 2, 3);\nwhile ($u0 < 3) { break; }", manifest);
+  const html = highlightBytecode("$u0 = udp(1, 2);\nwhile ($u0 < 3) { break; }", manifest);
   assert.match(html, /\$u0/);
   assert.match(html, /text-cyan-dark-30/);
   assert.match(html, /text-blue-600/);
@@ -167,9 +167,8 @@ test('nested ds inside udp selects the right argument provider', () => {
   assert.ok(result.items.some((item) => item.kind === 'sensor'));
 });
 
-test('ds helpers and count are suggested from the manifest', () => {
-  assert.ok(labels('dsC').includes('dsCount'));
-  assert.ok(labels('ds').includes('ds'));
+test('sd event is suggested from the manifest', () => {
+  assert.ok(labels("on('s").includes('sd'));
 });
 
 test('udpData is suggested and old helpers are gone', () => {
@@ -239,12 +238,12 @@ test('device paths are highlighted as data', () => {
 });
 
 test('function prefix suggests manifest function', () => {
-  const result = getCompletions('fad', 3, manifest, scripts);
+  const result = getCompletions('udpD', 4, manifest, scripts);
   assert.ok(result);
-  const fade = result.items.find((item) => item.label === 'fade');
-  assert.ok(fade);
-  assert.equal(fade.insert, 'fade()');
-  assert.equal(fade.caret, 5);
+  const udpData = result.items.find((item) => item.label === 'udpData');
+  assert.ok(udpData);
+  assert.equal(udpData.insert, 'udpData()');
+  assert.equal(udpData.caret, 8);
 });
 
 test('builtin call inserts empty script name', () => {
