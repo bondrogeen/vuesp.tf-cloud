@@ -18,7 +18,7 @@ const fixtures = [
   { name: 'ternary', source: '$u0 = $u1 > 0 ? 10 : 20;' },
   { name: 'wait', source: 'wait(100ms); $u0 = 1;' },
   { name: 'log', source: "log('hello', 42, $u0);" },
-  { name: 'external', source: '$u0 = fade(2, 255, 1000);' },
+  { name: 'external', source: '$u0 = udp(2, 255);' },
   { name: 'data', source: '$info.date = 1700000000;' },
   { name: 'handler', source: "on('btn') { $u0 = $e0 + $e1; }" },
   { name: 'call', source: "call('callee', 10, 20);" },
@@ -103,9 +103,22 @@ lines.push('}  // namespace bytecode');
 lines.push('}  // namespace vuesp');
 lines.push('');
 
-fs.mkdirSync(path.dirname(outPath), { recursive: true });
-fs.writeFileSync(outPath, lines.join('\n'));
-console.log(`Wrote ${built.length} fixtures to ${path.relative(root, outPath)}`);
-for (const fixture of built) {
-  console.log(`  ${fixture.name}: ${fixture.bytes.length} bytes, stack ${fixture.stats?.stackMax ?? '?'}`);
+const content = lines.join('\n');
+const check = process.argv.includes('--check');
+
+if (check) {
+  const existing = fs.existsSync(outPath) ? fs.readFileSync(outPath, 'utf8') : '';
+  if (existing !== content) {
+    console.error(`[bytecode-vectors] ${path.relative(root, outPath)} is out of date.`);
+    console.error('Run: node scripts/generators/bytecode-vectors.mjs');
+    process.exit(1);
+  }
+  console.log(`[bytecode-vectors] up to date (${built.length} fixtures)`);
+} else {
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, content);
+  console.log(`Wrote ${built.length} fixtures to ${path.relative(root, outPath)}`);
+  for (const fixture of built) {
+    console.log(`  ${fixture.name}: ${fixture.bytes.length} bytes, stack ${fixture.stats?.stackMax ?? '?'}`);
+  }
 }

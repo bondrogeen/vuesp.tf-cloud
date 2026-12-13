@@ -11,8 +11,7 @@
 using namespace vuesp::bytecode;
 
 static const FunctionSpec kFunctions[] = {
-    {1, "fade", 3, 3, VALUE_INT},
-    {2, "udp", 1, 2, VALUE_INT},
+    {2, "udp", 2, 2, VALUE_INT},
 };
 
 static const EventSpec kEvents[] = {
@@ -143,15 +142,15 @@ static void testFuzzParse() {
 static uint16_t g_ports[64];
 static uint32_t g_date;
 static char g_log[256];
-static bool g_hasFade;
-static int32_t g_fadeArgs[3];
+static bool g_hasUdp;
+static int32_t g_udpArgs[2];
 
 static void resetVmState() {
   memset(g_ports, 0, sizeof(g_ports));
   g_date = 0;
   memset(g_log, 0, sizeof(g_log));
-  memset(g_fadeArgs, 0, sizeof(g_fadeArgs));
-  g_hasFade = false;
+  memset(g_udpArgs, 0, sizeof(g_udpArgs));
+  g_hasUdp = false;
   stub_millis = 0;
 }
 
@@ -183,10 +182,10 @@ static void testLogProvider(const char* message) {
   g_log[sizeof(g_log) - 1] = '\0';
 }
 
-static bool testFadeHandler(uint8_t count, const Value* params, Value& result, void*) {
-  g_hasFade = true;
-  for (uint8_t i = 0; i < 3; i++) {
-    g_fadeArgs[i] = i < count ? (int32_t)params[i].uintVal : 0;
+static bool testUdpHandler(uint8_t count, const Value* params, Value& result, void*) {
+  g_hasUdp = true;
+  for (uint8_t i = 0; i < 2; i++) {
+    g_udpArgs[i] = i < count ? (int32_t)params[i].uintVal : 0;
   }
   result.type = VAL_INT;
   result.intVal = 7;
@@ -198,7 +197,7 @@ static void setupVm(BytecodeVM& vm) {
   vm.setPortProvider(testPortProvider);
   vm.setDataProvider(testDataProvider, nullptr);
   vm.setLogProvider(testLogProvider);
-  vm.registerFunction(1, testFadeHandler);
+  vm.registerFunction(2, testUdpHandler);
 }
 
 struct ResolveEntry {
@@ -314,10 +313,9 @@ static void testVmExternal() {
   resetVmState();
   expect(runFixture(vm, "external", 1), "external runs");
   expect(vm.getUintVar(0) == 7, "external result");
-  expect(g_hasFade, "fade called");
-  expect(g_fadeArgs[0] == 2, "fade arg 0");
-  expect(g_fadeArgs[1] == 255, "fade arg 1");
-  expect(g_fadeArgs[2] == 1000, "fade arg 2");
+  expect(g_hasUdp, "udp called");
+  expect(g_udpArgs[0] == 2, "udp arg 0");
+  expect(g_udpArgs[1] == 255, "udp arg 1");
 }
 
 static void testVmLog() {

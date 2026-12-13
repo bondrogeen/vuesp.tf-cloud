@@ -209,9 +209,7 @@ jobs:
         run: npm --prefix vue run default-scripts:check
 
       - name: Check bytecode fixtures are up to date
-        run: |
-          node scripts/generators/bytecode-vectors.mjs
-          git diff --exit-code src/tests/fixtures/bytecode_vectors.h
+        run: node scripts/generators/bytecode-vectors.mjs --check
 
   release:
     name: Release firmware
