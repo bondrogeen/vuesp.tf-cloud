@@ -1,12 +1,16 @@
 #!/usr/bin/env node
-// Generates C++ bytecode fixtures from the TypeScript compiler.
+// Generates C++ bytecode fixtures from the packaged TypeScript compiler
+// (`vuesp-components/script/core`).
 // Run: node scripts/generators/bytecode-vectors.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-import { compile } from '../../vue/src/lib/script/compiler.ts';
 import { DEFAULT_MANIFEST } from '../../vue/src/lib/script/types.ts';
+
+const requireFromVue = createRequire(new URL('../../vue/package.json', import.meta.url));
+const { compile } = await import(requireFromVue.resolve('vuesp-components/script/core'));
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const outPath = path.join(root, 'src/tests/fixtures/bytecode_vectors.h');

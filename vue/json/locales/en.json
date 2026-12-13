@@ -374,6 +374,7 @@
   "storage": {
     "title": "Internal storage",
     "empty": "No files",
+    "free": "Free",
     "noSpace": "Not enough space",
     "uploadError": "Failed to upload file",
     "createError": "Failed to create folder",

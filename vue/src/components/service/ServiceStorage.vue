@@ -20,7 +20,7 @@ const locale = computed(() => (getLocale() === 'en' ? 'en' : 'ru'));
 </script>
 
 <template>
-  <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+  <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
     <StorageCard :browser="fs" :locale="locale" />
 
     <StorageCard :browser="sd" :locale="locale">

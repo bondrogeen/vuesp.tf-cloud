@@ -2,7 +2,7 @@
 
 BTT TF Cloud V1.0: Wi-Fi SD card adapter with the local Vuesp web UI and WebDAV.
 
-Проект собран на базе шаблона [Vuesp](https://github.com/bondrogeen/vuesp) 6.8.2: прошивка PlatformIO для ESP8266 + web UI на Vue 3 и `vuesp-components`.
+Проект собран на базе шаблона [Vuesp](https://github.com/bondrogeen/vuesp) 6.9.0: прошивка PlatformIO для ESP8266 + web UI на Vue 3 и `vuesp-components`.
 
 ## Документация
 
@@ -44,7 +44,7 @@ BTT TF Cloud V1.0: Wi-Fi SD card adapter with the local Vuesp web UI and WebDAV.
 - PlatformIO env: `esp8266` (единственный)
 - Плата: BTT TF Cloud V1.0 / SD Cloud V1.0, модуль ESP-12S, 4 МБ flash
 - microSD: SPI, CS GPIO4, sense GPIO5, SCK GPIO14, MISO GPIO12, MOSI GPIO13
-- Прошивка: `6.8.2`, web: `6.8.2`
+- Прошивка: `6.9.0`, web: `6.9.0`
 - Конфигурация: `vuesp.config.yaml`
 - Web UI: `vue/`, LittleFS, веб-сборка попадает в `data/www`
 

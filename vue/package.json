@@ -1,6 +1,6 @@
 {
   "name": "vuesp.tf-cloud",
-  "version": "6.8.2",
+  "version": "6.9.0",
   "description": "BTT TF Cloud V1.0: Wi-Fi SD card adapter with a local web file manager and WebDAV",
   "homepage": "https://vuesp.ru",
   "license": "MIT",
@@ -45,7 +45,7 @@
     "screen:mock": "node ./scripts/screen/mock-device.mjs",
     "dev:mock": "node ./scripts/screen/dev.mjs",
     "tests": "cd ../src/tests && g++ -std=c++11 -DVUESP_LOG_LEVEL=3 -I.. -I. -o test_bytecode test_bytecode.cpp arduino_stub.cpp ../runner/bytecode/BytecodeFormat.cpp ../runner/bytecode/BytecodeInstruction.cpp ../runner/bytecode/BytecodeVerifier.cpp ../runner/bytecode/BytecodeVM.cpp && ./test_bytecode && g++ -std=c++11 -DVUESP_LOG_LEVEL=3 -I.. -I. -o test_bytecode_pack test_bytecode_pack.cpp ../runner/bytecode/BytecodeFormat.cpp ../runner/bytecode/BytecodePack.cpp && ./test_bytecode_pack && g++ -std=c++11 -DVUESP_LOG_LEVEL=3 -I.. -I. -o test_data test_data.cpp ../data/DataRegistry.cpp && ./test_data",
-    "test:script": "node --test src/lib/script/*.test.ts",
+    "test:script": "node --test src/lib/script/*.test.ts src/utils/*.test.ts src/stores/*.test.ts",
     "bytecode": "node ../scripts/generators/bytecode-vectors.mjs",
     "bytecode:check": "node ../scripts/generators/bytecode-vectors.mjs --check",
     "ci": "npm run check && npm run bytecode:check && npm run test:script && npm run tests && npm run build-web",

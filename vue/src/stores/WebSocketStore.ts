@@ -7,6 +7,11 @@ import { useAppStore } from './AppStore.ts';
 import type { TMessage } from '@/types';
 import type { IWebSocketStore, IPort, IDallas, IProgress, IMessage, IDiscovery, IInfo, IDevice, IEvent, ISettings } from '@/types';
 
+type TMessageListener = (message: TMessage) => void;
+
+/** Non-reactive listener registry: transport consumers subscribe here instead of the event bus. */
+const messageListeners = new Set<TMessageListener>();
+
 const initialState = (): IWebSocketStore => ({
   main: {
     ports: {},
@@ -135,38 +140,49 @@ export const useWebSocketStore = defineStore('webSocketStore', {
         this.main.slots[index || 0] = message;
       }
     },
-    onMessage({ key, object }: TMessage) {
+    onMessage(data: TMessage) {
+      const { key, object } = data;
       switch (key) {
         case KEY.SETTINGS:
           this.SET_SETTINGS(object);
-          return;
+          break;
         case KEY.PROGRESS:
           this.SET_PROGRESS(object);
-          return;
+          break;
         case KEY.PORT:
           this.SET_PORT(object);
-          return;
+          break;
         case KEY.DALLAS:
           this.SET_DALLAS(object);
-          return;
+          break;
         case KEY.DISCOVERY:
           this.SET_DISCOVERY(object);
-          return;
+          break;
         case KEY.MESSAGE:
           this.SET_MESSAGE(object);
-          return;
+          break;
         case KEY.INFO:
           this.SET_INFO(object);
-          return;
+          break;
         case KEY.DEVICE:
           this.SET_DEVICE(object);
-          return;
+          break;
         case KEY.EVENT:
           this.SET_EVENT(object);
-          return;
+          break;
         default:
-          return;
+          break;
       }
+      this.notify(data);
+    },
+    subscribe(listener: TMessageListener): () => void {
+      messageListeners.add(listener);
+      return () => {
+        messageListeners.delete(listener);
+      };
+    },
+    notify(data: TMessage) {
+      for (const listener of messageListeners) listener(data);
     },
     onSend(key: TKey | number, object?: object) {
       const store = useWebSocket();

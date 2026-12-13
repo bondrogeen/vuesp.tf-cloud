@@ -48,7 +48,6 @@ export const useWebSocket = defineStore('webSocket', {
         } catch {
           return;
         }
-        event.emit('messages', data);
         if (data) {
           const { object, key } = data;
           if (key !== KEY.PING) log(object, key);

@@ -104,9 +104,7 @@ export default defineConfig(({ mode }) => {
   const authLogin = env.VITE_AUTH_LOGIN;
   const authPassword = env.VITE_AUTH_PASSWORD;
   const ip = env.VITE_IP;
-  const url = authLogin && authPassword ? `${authLogin}:${authPassword}@${ip}` : ip;
   const authHeader = authLogin && authPassword ? `Basic ${Buffer.from(`${authLogin}:${authPassword}`).toString('base64')}` : undefined;
-  console.log(url);
 
   return {
     base: mode === 'demo' ? '/demo-app/' : '/',
@@ -122,7 +120,10 @@ export default defineConfig(({ mode }) => {
       },
       rollupOptions: {
         output: {
-          inlineDynamicImports: true,
+          // Firmware ships a single JS file from SPIFFS (scripts/compress.mjs); the demo build is
+          // served over HTTP and keeps `@/demo/runtime` (guarded by MODE === 'demo' in main.ts)
+          // plus the routes as separate chunks.
+          inlineDynamicImports: mode !== 'demo',
           entryFileNames: `assets/[name][hash].js`,
           chunkFileNames: `assets/[name][hash].js`,
           assetFileNames: `assets/[name][hash].[ext]`,

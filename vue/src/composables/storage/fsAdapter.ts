@@ -60,7 +60,7 @@ export const createFsAdapter = (): IStorageAdapter => {
       };
       const reset = () => {
         clearTimeout(current.timer);
-        current.timer = window.setTimeout(finish, 400);
+        current.timer = window.setTimeout(finish, 1500);
       };
 
       current = {

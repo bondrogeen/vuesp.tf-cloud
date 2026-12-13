@@ -155,13 +155,6 @@ export const startMockDevice = async ({ port = 4173, silent = false, root = DEFA
       authPass: '',
     },
     device: buildDeviceSample(deviceFields, now),
-    buffer: {
-      empty: 0,
-      head: 0,
-      tail: 0,
-      count: 128,
-      data: Array.from({ length: 256 }, (_, index) => Math.round(24 + 4 * Math.sin(index / 9))),
-    },
     dallas: [
       { comm: 0, comm2: 0, address: [0x28, 0xaa, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66], temp: 23.4 },
       { comm: 1, comm2: 0, address: [0x28, 0xbb, 0x11, 0x22, 0x33, 0x44, 0x55, 0x77], temp: 18.7 },
@@ -326,9 +319,6 @@ export const startMockDevice = async ({ port = 4173, silent = false, root = DEFA
           if (command !== COMMAND.GPIO_SAVE) send(socket, 'PORT', port);
           break;
         }
-        case 'BUFFER':
-          send(socket, 'BUFFER', deviceState.buffer);
-          break;
         case 'DALLAS':
           for (const sensor of deviceState.dallas) send(socket, 'DALLAS', sensor);
           break;
@@ -358,7 +348,6 @@ export const startMockDevice = async ({ port = 4173, silent = false, root = DEFA
     send(socket, 'INFO', deviceState.info);
     send(socket, 'SETTINGS', deviceState.settings);
     send(socket, 'DEVICE', deviceState.device);
-    send(socket, 'BUFFER', deviceState.buffer);
     sendPorts(socket, [...deviceState.ports.values()]);
     for (const sensor of deviceState.dallas) send(socket, 'DALLAS', sensor);
   });

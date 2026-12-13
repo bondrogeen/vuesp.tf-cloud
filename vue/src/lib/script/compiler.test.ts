@@ -1,12 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { compile } from './compiler.ts';
-import { decompile } from './decompiler.ts';
-import { readContainer } from './container.ts';
-import { DEFAULT_MANIFEST } from './types.ts';
-import { BYTECODE_EXAMPLES } from './examples.ts';
+import { configureScriptCore, compile, decompile, readContainer, BYTECODE_EXAMPLES } from 'vuesp-components/script/core';
+import { DEFAULT_MANIFEST, EVENT_ARG_NAMES } from './types.ts';
 import type { CapabilityManifest, CompileError, CompileResult } from './types.ts';
+
+configureScriptCore({ manifest: DEFAULT_MANIFEST, eventArgNames: EVENT_ARG_NAMES });
 
 function errorsText(errors: readonly CompileError[]): string {
   return errors.map((err) => `${err.code}@${err.pos.line}:${err.pos.column} ${err.message}`).join('\n');
@@ -120,8 +119,11 @@ test('dynamic udpData type stays unchecked', () => {
 });
 
 test('grouped constants do not leak into unrelated expressions', () => {
-  const result = roundTrip('udp(0, 0);\n$u0 = 0;\n$u1 = 1;', constantsManifest);
+  const result = roundTrip('udp(0, 1);\n$u0 = 0;\n$u1 = 1;', constantsManifest);
   assert.doesNotMatch(result.source, /DEF_UDP_/);
+  assert.match(result.source, /udp\(0, 1\);/);
+  assert.match(result.source, /\$u0 = 0;/);
+  assert.match(result.source, /\$u1 = 1;/);
 });
 
 test('ungrouped constants still decompile globally', () => {
@@ -232,8 +234,8 @@ test('wait normalizes to milliseconds', () => {
 });
 
 test('external function round-trips', () => {
-  const result = roundTrip('$u0 = udp(2, 255);');
-  assert.match(result.source, /udp\(2, 255\)/);
+  const result = roundTrip('$u0 = udp($p13, 42);');
+  assert.match(result.source, /udp\(\$p13, 42\)/);
 });
 
 test('array literal and indexing round-trip', () => {
@@ -279,9 +281,11 @@ test('unknown function is a compile error', () => {
 });
 
 test('wrong arity is a compile error', () => {
-  const result = compile('udp(1);');
-  assert.equal(result.ok, false);
-  assert.equal(result.errors[0].code, 'E_ARITY');
+  for (const source of ['udp(1);', 'udp(1, 2, 3);']) {
+    const result = compile(source);
+    assert.equal(result.ok, false, source);
+    assert.equal(result.errors[0].code, 'E_ARITY', source);
+  }
 });
 
 test('unknown event is a compile error', () => {

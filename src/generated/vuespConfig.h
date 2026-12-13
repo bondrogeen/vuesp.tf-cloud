@@ -8,8 +8,8 @@
 #define VUESP_PROJECT_NAME "vuesp.tf-cloud"
 #define VUESP_BOARD 1
 #define VUESP_FIRMWARE_MAJOR 6
-#define VUESP_FIRMWARE_MINOR 8
-#define VUESP_FIRMWARE_PATCH 2
+#define VUESP_FIRMWARE_MINOR 9
+#define VUESP_FIRMWARE_PATCH 0
 
 // Features. Build flags may override these values.
 #ifndef VUESP_DASHBOARD
@@ -115,7 +115,7 @@
 #define DEF_DEVICE_NAME "vuesp.tf-cloud"
 #endif
 #ifndef DEF_DEVICE_FIRMWARE
-#define DEF_DEVICE_FIRMWARE {6, 8, 2}
+#define DEF_DEVICE_FIRMWARE {6, 9, 0}
 #endif
 #ifndef DEF_BOARD
 #define DEF_BOARD 1

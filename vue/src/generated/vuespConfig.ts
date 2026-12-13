@@ -7,7 +7,7 @@ export const VUESP_CONFIG = {
     "name": "vuesp.tf-cloud",
     "board": "esp8266",
     "buildProfile": "standard",
-    "firmwareVersion": "6.8.2",
+    "firmwareVersion": "6.9.0",
     "deviceName": "vuesp.tf-cloud"
   },
   "features": {

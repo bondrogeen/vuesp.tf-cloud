@@ -15,9 +15,9 @@ import {
 import type { IWidgetActionEvent, IWidgetDefinition, IWidgetGridItem, IWidgetInfoItem } from 'vuesp-components/widgets';
 import { secToTime, toByte } from 'vuesp-components/helpers';
 
-import PageHeader from '@/components/ui/PageHeader.vue';
 import { useConnection } from '@/composables/useConnection';
 import { useLocale } from '@/composables/useLocale';
+import { demoChartValues, demoDevice, demoEnvironment } from '@/demo/widgets';
 import { KEY } from '@/generated/protocol';
 import { useAppStore } from '@/stores/AppStore';
 
@@ -56,32 +56,6 @@ const configs = reactive<Record<TWidgetType, IBlockConfig>>({
   button: makeConfig('button', buttonWidgetDefinition),
 });
 
-const demoDevice = {
-  voltage: 12984,
-  current: -125,
-  SOC: 78,
-  capacity: 5200,
-  fccRaw: 10000,
-  cycle: 42,
-  cell1: 3248,
-  cell2: 3251,
-  cell3: 3246,
-  cell4: 3249,
-  temp1: 221,
-  temp2: 224,
-  temp3: 219,
-  temp4: 222,
-  cellCount: 4,
-  tempCount: 4,
-  status3: 6,
-  protectionStatus: 0,
-  version: 'Saihang 1.2',
-  serial: 'SN-001',
-  lastTime: Date.now(),
-};
-
-const chartValues = [12, 18, 9, 22, 17, 25, 20, 28, 24, 30, 26, 33];
-
 const infoItems = computed<IWidgetInfoItem[]>(() => [
   { id: 'name', label: $t('widgetsDemo.device'), value: main.value.info.name || '—', icon: 'home' },
   { id: 'firmware', label: $t('widgetsDemo.firmware'), value: main.value.info.firmware.join('.') || '—', icon: 'file' },
@@ -97,12 +71,12 @@ const demoContext = computed(() =>
       firmware: main.value.info.firmware,
       uptime: main.value.info.uptime,
       freeHeap: main.value.info.freeHeap,
-      humidity: 46,
-      co2: 612,
-      power: 1.8,
+      humidity: demoEnvironment.humidity,
+      co2: demoEnvironment.co2,
+      power: demoEnvironment.power,
       items: infoItems.value,
     },
-    chart: { values: chartValues },
+    chart: { values: demoChartValues },
   }),
 );
 
@@ -140,7 +114,9 @@ const items = computed<IWidgetGridItem[]>(() => [
 
 <template>
   <div class="space-y-6 pb-10">
-    <PageHeader :title="$t('menu.widgets')" />
+    <div class="flex items-center justify-between">
+      <h1>{{ $t('menu.widgets') }}</h1>
+    </div>
 
     <WidgetGrid :items="items" />
   </div>

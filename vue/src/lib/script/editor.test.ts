@@ -1,10 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
+import { configureScriptCore } from 'vuesp-components/script/core';
 import { DEFAULT_MANIFEST } from './types.ts';
 import type { CapabilityManifest } from './types.ts';
 import { computeErrorRanges, getCompletions, highlightBytecode, normalizeSuggestionInsert } from './editor.ts';
 import type { ISuggestion } from 'vuesp-components/types';
+
+configureScriptCore({ manifest: DEFAULT_MANIFEST });
 
 const manifest = DEFAULT_MANIFEST;
 
@@ -167,8 +170,16 @@ test('nested ds inside udp selects the right argument provider', () => {
   assert.ok(result.items.some((item) => item.kind === 'sensor'));
 });
 
-test('sd event is suggested from the manifest', () => {
-  assert.ok(labels("on('s").includes('sd'));
+test('suggestions follow the project manifest only', () => {
+  const sd = getCompletions("on('sd", 7, manifest, scripts);
+  assert.ok(sd);
+  const item = sd.items.find((entry) => entry.label === 'sd');
+  assert.ok(item);
+  assert.equal(item.detail, 'present');
+
+  for (const disabled of ['ds', 'dsCount', 'fade', 'pwm', 'dac', 'modbus', 'serial']) {
+    assert.ok(!labels(disabled.slice(0, 2)).includes(disabled), `${disabled} is not in the manifest`);
+  }
 });
 
 test('udpData is suggested and old helpers are gone', () => {
@@ -238,12 +249,13 @@ test('device paths are highlighted as data', () => {
 });
 
 test('function prefix suggests manifest function', () => {
-  const result = getCompletions('udpD', 4, manifest, scripts);
+  const result = getCompletions('ud', 2, manifest, scripts);
   assert.ok(result);
-  const udpData = result.items.find((item) => item.label === 'udpData');
-  assert.ok(udpData);
-  assert.equal(udpData.insert, 'udpData()');
-  assert.equal(udpData.caret, 8);
+  const udp = result.items.find((item) => item.label === 'udp');
+  assert.ok(udp);
+  assert.equal(udp.insert, 'udp()');
+  assert.equal(udp.caret, 4);
+  assert.ok(result.items.some((item) => item.label === 'udpData'));
 });
 
 test('builtin call inserts empty script name', () => {

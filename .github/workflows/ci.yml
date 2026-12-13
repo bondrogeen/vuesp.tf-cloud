@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. V6.8.2) — leave empty to use pushed tag'
+        description: 'Release tag (e.g. V6.9.0) — leave empty to use pushed tag'
         required: false
         default: ''
 

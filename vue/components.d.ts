@@ -12,12 +12,13 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     PageBackdrop: typeof import('./src/components/ui/PageBackdrop.vue')['default']
-    PageHeader: typeof import('./src/components/ui/PageHeader.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     ServiceGPIO: typeof import('./src/components/service/ServiceGPIO.vue')['default']
     ServiceSettings: typeof import('./src/components/service/ServiceSettings.vue')['default']
     ServiceStorage: typeof import('./src/components/service/ServiceStorage.vue')['default']
+    StorageFsCard: typeof import('./src/components/storage/StorageFsCard.vue')['default']
+    StorageUsage: typeof import('./src/components/storage/StorageUsage.vue')['default']
     StorageView: typeof import('./src/components/storage/StorageView.vue')['default']
     VIcons: typeof import('./src/components/ui/icons/VIcons.vue')['default']
   }
