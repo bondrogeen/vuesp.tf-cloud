@@ -6,6 +6,7 @@
   "summary": "BTT TF Cloud V1.0: Wi-Fi SD card adapter with a local file manager and WebDAV.",
   "description": "## Vuesp TF Cloud\n\nBTT TF Cloud V1.0 — SD-карта с Wi-Fi на ESP8266. Модуль вставляется в SD-разъём 3D-принтера, microSD — в сам модуль; по сети карта доступна в локальном веб-интерфейсе и как сетевой диск WebDAV.\n\nВ проекте: файловый менеджер из двух карточек — внутренняя LittleFS и SD — с drag & drop, загрузкой и скачиванием, созданием каталогов, рекурсивным удалением и форматированием FAT16/FAT32, переключение Master: ESP/host для общей шины с принтером, WebDAV на порту 8080, дашборд с состоянием карты и занятостью шины, OTA, recovery и настройки Wi-Fi. Прошивка собирается в PlatformIO env `esp8266`, плата — ESP-12S с 4 МБ flash.",
   "descriptionEn": "## Vuesp TF Cloud\n\nBTT TF Cloud V1.0 is a Wi-Fi SD card on ESP8266. The module plugs into a 3D printer SD slot, the microSD card goes into the module; over the network the card is available in the local web UI and as a WebDAV network drive.\n\nThe project includes a two-card file manager (internal LittleFS and SD) with drag & drop, upload and download, folder creation, recursive delete and FAT16/FAT32 formatting, Master: ESP/host switching for the shared printer bus, WebDAV on port 8080, a dashboard with card state and printer bus activity, OTA, recovery and Wi-Fi settings. The firmware builds in PlatformIO env `esp8266`, the board is an ESP-12S with 4 MB flash.",
+  "cover": "github/images/cover.webp",
   "screenshots": [
     "github/images/screen/home.webp",
     "github/images/screen/storage.webp"
@@ -31,9 +32,5 @@
     "docs": "https://github.com/bondrogeen/vuesp.tf-cloud/blob/HEAD/DOCS.md"
   },
   "license": "MIT",
-  "template": {
-    "source": "github:bondrogeen/vuesp",
-    "commit": "fdeb7a109ca221938aab2e36a22c15303251c6f7"
-  },
-  "cover": "github/images/cover.webp"
+  "ownerVerify": "vuesp-verify-41329068410956a9063dd3dde91ec58f"
 }
